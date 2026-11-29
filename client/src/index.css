@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #F3EFE6;
+    background-image: radial-gradient(#D8D0C1 1.5px, transparent 1.5px);
+    background-size: 20px 20px;
+    color: #18181B;
+    min-height: 100dvh;
+  }
+}
+
+@keyframes card-flip-reveal {
+  0% {
+    transform: perspective(700px) rotateY(90deg) scale(0.92);
+  }
+  65% {
+    transform: perspective(700px) rotateY(-8deg) scale(1.04);
+  }
+  100% {
+    transform: perspective(700px) rotateY(0deg) scale(1);
+  }
+}
+
+.card-revealed-anim {
+  animation: card-flip-reveal 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-style: preserve-3d;
+}
+
+@keyframes assassin-warning-pulse {
+  0%, 100% {
+    border-color: #18181B;
+  }
+  50% {
+    border-color: #FACC15;
+  }
+}
+
+.assassin-pulse {
+  animation: assassin-warning-pulse 1.4s steps(2, end) infinite;
+}
