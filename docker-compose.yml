@@ -1,0 +1,9 @@
+services:
+  lan-game-hub:
+    container_name: lan-game-hub
+    build: .
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
